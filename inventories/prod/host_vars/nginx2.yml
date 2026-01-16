@@ -1,0 +1,3 @@
+nginx_user: nginx
+nginx_port: 80
+nginx_hello_message: "nginx 2 hello"

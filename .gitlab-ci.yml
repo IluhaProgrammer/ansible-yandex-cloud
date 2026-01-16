@@ -1,0 +1,16 @@
+stages:
+  - ansible-run
+
+
+config-manager: 
+  image: cytopia/ansible
+  stage: ansible-run
+  before_script:
+    - mkdir -p ~/.ssh && mkdir -p ~/.ssh/nginx && mkdir -p ~/.ssh.postgres
+    - echo "$SSH_NGINX_KEY" > ~/.ssh/nginx/id_rsa
+    - echo "$SSH_POSTGRES_KEY" > ~/.ssh/postgres/id_rsa
+    - chmod 600 ~/.ssh/nginx/id_rsa && chmod 600 ~/.ssh/postgres/id_rsa
+    - ssh-keyscan -H $NGINX_1_HOST $NGINX_2_HOST $POSTGRES_1_HOST >> ~/.ssh/known_hosts
+    - echo "$VAULT_PASS" > vault_pass.txt
+  script:
+    - ansible-playbook playbooks/site.yml --vault-password-file vault_pass.txt

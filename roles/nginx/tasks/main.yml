@@ -1,0 +1,22 @@
+- name: Update cache
+  apt: 
+    update_cache: yes
+
+
+- name: Deploy template nginx
+  template:
+    src: nginx.conf.j2
+    dest: /tmp/nginx.conf
+    mode: '0644'
+  notify: restart nginx
+
+- name: Install nginx container
+  community.docker.docker_container:
+    name: nginx
+    image: nginx:latest
+    ports: 
+      - "80:80"
+    restart_policy: always
+    volumes:
+      - /tmp/nginx.conf:/etc/nginx/nginx.conf:ro
+    state: started

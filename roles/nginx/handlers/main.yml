@@ -1,0 +1,11 @@
+- name: restart nginx
+  community.docker.docker_container:
+    name: nginx
+    image: nginx:latest
+    ports: 
+      - "80:80"
+    restart_policy: always
+    volumes:
+      - /tmp/nginx.conf:/etc/nginx/nginx.conf:ro
+    state: started
+    recreate: yes

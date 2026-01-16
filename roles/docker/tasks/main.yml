@@ -1,0 +1,24 @@
+- name: Update cache
+  apt:
+    update_cache: true
+
+
+- name: Install dependencies
+  apt: 
+    name: 
+      - ca-certificates
+      - curl
+    state: present
+
+
+- name: Install docker
+  apt:
+    name: docker.io
+    state: present
+
+
+- name: Enabled dokcer 
+  service:
+    name: docker
+    state: started
+    enabled: yes

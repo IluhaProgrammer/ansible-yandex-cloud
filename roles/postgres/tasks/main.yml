@@ -1,0 +1,16 @@
+- name: Update cache
+  apt: 
+    update_cache: yes
+
+
+- name: Run postgres container
+  community.docker.docker_container:
+    name: postgres
+    image: postgres:16
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "{{ postgres_password }}"
+      POSTGRES_DB: prod_db
+    ports:
+      - "5432:5432"
+    restart_policy: always

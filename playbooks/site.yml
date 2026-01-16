@@ -1,0 +1,16 @@
+- hosts: all
+  become: true
+  roles:
+    - docker
+
+
+- hosts: nginx
+  become: true
+  roles: 
+    - nginx
+
+
+- hosts: postgres
+  become: true
+  roles:
+    - postgres

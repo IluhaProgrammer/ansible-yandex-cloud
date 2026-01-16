@@ -1,0 +1,23 @@
+user {{ nginx_user }};
+worker_processes auto;
+pid /var/run/nginx.pid;
+ 
+events {
+    worker_connections 1024;
+} 
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    error_log /var/log/nginx/error.log warn;
+
+    server {
+        listen {{ nginx_port }};
+        server_name _;
+
+        location / {
+            return 200 " Hello from {{ nginx_hello_message }}";
+        } 
+    }
+}
